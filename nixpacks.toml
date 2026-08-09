@@ -1,0 +1,9 @@
+# Ensures ffmpeg (required for discord.py voice audio playback) is present
+# in the build image, IF Railway is using the legacy Nixpacks builder for
+# this service. Railway's current default builder is Railpack, which does
+# NOT read this file at all — see railpack.json in this same directory,
+# which is what actually installs ffmpeg on a standard Railway deployment
+# today. Both files are kept so this project works under either builder.
+
+[phases.setup]
+nixPkgs = ["ffmpeg", "libopus", "python311"]
